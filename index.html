@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casper van der Wouden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link title="timeline-styles" rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
+  <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #ffffff;
+      --bg-card: #f7f7f7;
+      --border: #e5e5e5;
+      --text: #1a1a1a;
+      --text-dim: #666;
+      --text-muted: #999;
+      --accent: #7c3aed;
+      --accent-light: rgba(124, 58, 237, 0.08);
+      --font: 'Manrope', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-weight: 400; line-height: 1.7; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .header { max-width: 760px; margin: 0 auto; padding: 5rem 2rem 1rem; }
+    .header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text); }
+    .header .sub { font-family: var(--mono); font-size: 0.82rem; color: var(--text-dim); margin-bottom: 1.8rem; }
+    .header p { font-size: 0.95rem; color: var(--text-dim); line-height: 1.8; margin-bottom: 1rem; }
+    .header p strong { color: var(--text); font-weight: 600; }
+    .header .intro-links { margin-top: 1.2rem; margin-bottom: 1.5rem; font-family: var(--mono); font-size: 0.78rem; }
+    .header .intro-links a { margin-right: 1.5rem; color: var(--text-dim); }
+    .header .intro-links a:hover { color: var(--accent); }
+    .header .timeline-intro { font-size: 0.88rem; color: var(--text-dim); margin-top: 2rem; margin-bottom: 0.5rem; }
+
+    .header-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.8rem;
+  margin-bottom: 1rem;
+}
+.header-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .header-top { flex-direction: column; }
+  .header-photo { width: 120px; height: 120px; }
+}
+
+
+    #timeline-embed { width: 100%; height: 640px; }
+
+    .tl-timeline { background: var(--bg) !important; font-family: var(--font) !important; }
+    .tl-slide { background: var(--bg) !important; }
+    .tl-text .tl-headline-date { font-family: var(--mono) !important; color: var(--accent) !important; font-size: 0.8rem !important; }
+    .tl-text .tl-headline { font-family: var(--font) !important; font-weight: 700 !important; color: var(--text) !important; }
+    .tl-text p { font-family: var(--font) !important; color: var(--text-dim) !important; line-height: 1.7 !important; }
+    .tl-timenav { background: var(--bg) !important; border-top: 1px solid var(--border) !important; }
+    .tl-timenav .tl-timenav-slider { background: var(--bg) !important; }
+    .tl-timemarker .tl-timemarker-content-container { background: var(--bg-card) !important; border: 1px solid var(--border) !important; border-radius: 3px !important; }
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container { background: var(--accent-light) !important; border-color: var(--accent) !important; }
+    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-text h2.tl-headline { font-family: var(--mono) !important; font-size: 0.62rem !important; font-weight: 500 !important; color: var(--text-dim) !important; }
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container .tl-timemarker-text h2.tl-headline { color: var(--accent) !important; }
+    .tl-timemarker .tl-timemarker-line-left, .tl-timemarker .tl-timemarker-line-right { border-color: var(--border) !important; }
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-line-left, .tl-timemarker.tl-timemarker-active .tl-timemarker-line-right { border-color: var(--accent) !important; }
+    .tl-timemarker .tl-timemarker-timespan { background: var(--border) !important; }
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-timespan { background: var(--accent) !important; opacity: 0.2 !important; }
+    .tl-timeaxis { background: var(--bg) !important; border-top: 1px solid var(--border) !important; }
+    .tl-timeaxis-tick, .tl-timeaxis-major .tl-timeaxis-tick { border-left-color: var(--border) !important; }
+    .tl-timeaxis .tl-timeaxis-tick-text { color: var(--text-muted) !important; font-family: var(--mono) !important; }
+    .tl-menubar { background: var(--bg) !important; border: none !important; }
+    .tl-menubar .tl-menubar-button { background: var(--bg-card) !important; border: 1px solid var(--border) !important; }
+    .tl-slidenav-previous, .tl-slidenav-next { color: var(--text-dim) !important; }
+    .tl-slidenav-previous .tl-slidenav-title, .tl-slidenav-next .tl-slidenav-title { color: var(--text-muted) !important; font-family: var(--font) !important; }
+    .tl-slidenav-previous .tl-slidenav-description, .tl-slidenav-next .tl-slidenav-description { color: var(--text-muted) !important; }
+    .tl-slidenav-icon::before { color: var(--text-muted) !important; }
+    .tl-attribution { display: none !important; }
+    .tl-message { background: var(--bg) !important; color: var(--text-dim) !important; }
+    .tl-timegroup { display: none !important; }
+
+    .section { max-width: 760px; margin: 0 auto; padding: 3rem 2rem; }
+    .section-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1.5rem; }
+
+    .pub-list { display: flex; flex-direction: column; gap: 1rem; max-width: 580px; }
+    .pub-item { border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; background: var(--bg-card); }
+    .pub-item:hover { border-color: #ccc; }
+    .pub-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.2rem; }
+    .pub-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.7rem; }
+    .pub-desc { font-size: 0.88rem; color: var(--text-dim); line-height: 1.7; }
+    .pub-link { display: inline-block; font-family: var(--mono); font-size: 0.78rem; margin-top: 0.8rem; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .project-card { border: 1px solid var(--border); border-radius: 6px; padding: 1.3rem; background: var(--bg-card); }
+    .project-card:hover { border-color: #ccc; }
+    .proj-name { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.3rem; }
+    .proj-tech { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); margin-bottom: 0.5rem; }
+    .proj-desc { font-size: 0.84rem; color: var(--text-dim); line-height: 1.65; }
+
+    .personal-note { font-size: 0.88rem; color: var(--text-dim); max-width: 760px; margin: 0 auto; padding: 0 2rem 3rem; }
+
+    .footer { border-top: 1px solid var(--border); max-width: 760px; margin: 0 auto; padding: 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-links a { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-right: 1.5rem; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { font-family: var(--mono); font-size: 0.68rem; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .header { padding-top: 3rem; }
+      #timeline-embed { height: 540px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-top">
+  <img src="./photo.jpg" alt="Casper van der Wouden" class="header-photo">
+  <div>
+    <h1>Casper van der Wouden</h1>
+    <div class="sub">Econ @ Maastricht University | Finance · Machine Learning · Quantitative Methods</div>
+  </div>
+</div>
+    <p>
+      Currently at <strong>Sirius Innovation Lab</strong>, where my work focuses mainly on <i>statistical inference and ML</i> driven portfolio research; incoming at <strong>Ortec Finance</strong> in <i>solutions engineering</i> (scenario modeling & asset valuation, global pension risk).
+    </p>
+    <div class="intro-links">
+      <a href="https://github.com/cjpvanderwouden" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/casperjanpieter" target="_blank">LinkedIn</a>
+      <a href="https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=9554692" target="_blank">SSRN</a>
+      <a href="mailto:casperj.vanderwouden@gmail.com">Email</a>
+    </div>
+    <p class="timeline-intro">
+      I've put together a timeline below (shoutout to a guy from Jump Trading's profile for the idea). Feel free to navigate through it and
+      click on anything that catches your interest. For more detail, explore the
+      <a href="#publications">papers</a> and selected <a href="#projects">projects</a> sections. You can reach me directly via the email above if you have any questions, or just want to say hi! I welcome collaboration and invite you to reach out!! 
+    </p>
+  </div>
+
+  <div id="timeline-embed"></div>
+
+  <p class="personal-note">
+    When I'm not doing any of the above, you can find me on a golf course, at the barn, or watching One Piece!
+  </p>
+
+  <div class="section" id="publications">
+    <div class="section-label">Publications / Working Papers</div>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-title">Black-Scholes with Impulse Forcing</div>
+        <div class="pub-meta">van der Wouden, C.J.P. (2026) · SSRN Working Paper</div>
+        <div class="pub-desc">
+          Pricing derivatives with singular payoff structures under the Black-Scholes PDE.
+          Weak solutions, Green's functions, Dirac delta forcing, and just enough measure-theory!
+        </div>
+        <a class="pub-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5982034" target="_blank">→ View on SSRN</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-title">Entangled Returns</div>
+        <div class="pub-meta">Deng, T., Grablevsky, N., van der Wouden, C.J.P., & Yu, L. (2025)</div>
+        <div class="pub-desc">
+          Survey of quantum computing technologies and investment strategies, with novel research-driven metrics scraped from 5,000+ arXiv publications.
+        </div>
+        <a class="pub-link" href="entangled_returns.pdf" target="_blank">→ View PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="projects">
+    <div class="section-label">Selected Projects</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="proj-name">Volatility Surface Calibration</div>
+        <div class="proj-tech">Python · PyPI · SVI/SSVI</div>
+        <div class="proj-desc">Open-source IV surface toolkit. Arbitrage-free SVI/SSVI parameterization with live options data from yahoo finance. <i> Working on adding SABR and rough Heston to the pipeline.</i> <a class="pub-link" href="https://pypi.org/project/volsurface/" target="_blank"> pip install volsurface[all] </a></div>
+      </div>
+      <div class="project-card">
+        <div class="proj-name">FFT Option Pricing</div>
+        <div class="proj-tech">R · Carr-Madan · Fourier Methods</div>
+        <div class="proj-desc">Carr-Madan Fourier-based pricing across BS, Merton, and Heston. Convergence analysis and IV smile generation.</div>
+      </div>
+      <div class="project-card">
+        <div class="proj-name">VRP Harvesting</div>
+        <div class="proj-tech">Python · Strategy · Regime Filters</div>
+        <div class="proj-desc">Variance risk premium strategy with regime filters. ~2.0+ OOS Sharpe but.. 99th percentile luck analysis included.</div>
+      </div>
+      <div class="project-card">
+        <div class="proj-name">Fuel-Optimal Descent Guidance</div>
+        <div class="proj-tech">Python · SOCP · Convex Optimization</div>
+        <div class="proj-desc">Rocket landing via lossless convexification and second-order cone programming. Not finance, I'm just interested in aerospace and some of the math overlaps.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="https://github.com/cjpvanderwouden" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/casperjanpieter" target="_blank">LinkedIn</a>
+      <a href="https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=9554692" target="_blank">SSRN</a>
+      <a href="mailto:casperj.vanderwouden@gmail.com">Email</a>
+    </div>
+    <span class="footer-copy">© 2026</span>
+  </div>
+
+  <script>
+    var timelineData = {
+      "title": {
+        "text": {
+          "headline": "Casper van der Wouden",
+          "text": "<p>Econ & Finance @ Maastricht · Derivatives, volatility, and some backtests :)</p>"
+        }
+      },
+      "events": [
+        {
+          "start_date": {"year":"2023","month":"6"},
+          "end_date": {"year":"2023","month":"8"},
+          "text": {
+            "headline": "Pre-Uni",
+            "text": "<p>Grew up between Finland, the US, and the Netherlands. Played AAA ice hockey and basically lived at the rink until an injury ended that chapter. I've been jumping horses since I was a kid and still do — which is how I ended up at a barn in Maryland for two years, teaching kids to ride and volunteering in the therapeutic programs. Spent some time in Costa Rica doing habitat renovation for indigenous Bribri families, and supported poverty relief efforts in Silver Spring.</p>"
+          },
+          "group": "row1"
+        },
+        {
+          "start_date": {"year":"2023","month":"9"},
+          "end_date": {"year":"2026","month":"12"},
+          "text": {
+            "headline": "BSc Economics — Finance @ Maastricht University",
+            "text": "<p>Finance major, graduating in 2026. Coursework in (finance stuff of course) quantitative methods, portfolio management, time series modelling, econometrics, game theory, dynamic modeling & optimization.</p>"
+          },
+          "group": "row1"
+        },
+        {
+          "start_date": {"year":"2024","month":"8"},
+          "end_date": {"year":"2024","month":"12"},
+          "text": {
+            "headline": "Delivery Boy @ Flink",
+            "text": "<p>Delivered groceries on a bike. ALWAYS wore a helmet!</p>"
+          },
+          "group": "row2"
+        },
+        {
+          "start_date": {"year":"2024","month":"5"},
+          "end_date": {"year":"2025","month":"6"},
+          "text": {
+            "headline": "Funemployed",
+            "text": "<p>Started going deeper into the quantitative side of things after first year and discovered an interest specifically in the math. And of course, not coming from the most technical of programs (or backgrounds), this new found interest led me down a path from basic calculus to distribution theory and stochastics. Once I felt more confident in the fundamentals, I started building things to test what I was learning: pricing models, vol surfaces, basic portfolio and trading strategies. At points I spent more time on this than coursework..</p>"
+          },
+          "group": "row3"
+        },
+        {
+          "start_date": {"year":"2025","month":"2"},
+          "end_date": {"year":"2025","month":"5"},
+          "text": {
+            "headline": "Finance Tutor",
+            "text": "<p>Tutored peers in financial modeling, corporate finance, portfolio theory, and some option basics.</p>"
+          },
+          "group": "row4"
+        },
+        {
+          "start_date": {"year":"2025","month":"6"},
+          "end_date": {"year":"2025","month":"9"},
+          "text": {
+            "headline": "Summer Analyst — Data & Risk @ RockCreek",
+            "text": "<p>$17B global hedge fund-of-funds in Washington DC. Liquidity and exposure risk analysis, factor sensitivities, performance attribution, and scenario analysis across multi-strategy portfolios. I built some internal risk models, and contributed to the automation pipeline. Co-authored research on the quantum computing landscape for prospective ETF.</p>"
+          },
+          "group": "row2"
+        },
+        {
+          "start_date": {"year":"2025","month":"7"},
+          "end_date": {"year":"2025","month":"10"},
+          "text": {
+            "headline": "Caltech — Pricing Options with Mathematical Models",
+            "text": "<p>Online course. Helped to formalize the options math I'd been trying to teach myself. Stochastic calculus and the Greeks done more properly for the first time.</p>"
+          },
+          "group": "row3"
+        },
+        {
+          "start_date": {"year":"2025","month":"9"},
+          "end_date": {"year":"2026","month":"1"},
+          "text": {
+            "headline": "Black-Scholes with Impulse Forcing",
+            "text": "<p>Took some of the self-study in, distribution theory, Sobolev spaces, and Gelfand triples (and finance of course!) and tried to turn it into a paper. The idea is to price derivatives with singular payoff structures via weak solutions, Green's functions, and Dirac delta forcing. Published on SSRN January 2026.</p>"
+          },
+          "group": "row4"
+        },
+        {
+          "start_date": {"year":"2025","month":"10"},
+          "end_date": {"year":"2026","month":"3"},
+          "text": {
+            "headline": "Econometrics Tutor",
+            "text": "<p>Tutored peers in applied time-series econometrics. ARMA methods, cointegration, ARDL bounds testing, VAR/VECM, diagnostic tests. This was a natural 'extension of my time' given my thesis work and interests.</p>"
+          },
+          "group": "row2"
+        },
+        {
+          "start_date": {"year":"2025","month":"9"},
+          "end_date": {"year":"2025","month":"12"},
+          "text": {
+            "headline": "Thesis Done",
+            "text": "<p>Three-stage cointegration analysis of US equity-macro relationships. FMOLS + ARDL-ECM with robust diagnostic validation. Addressing the interest rate puzzle in equity valuation, specifically the long run vs short run impact.<br><a href='./cjp__BSc_thesis.pdf' target='_blank'>Read Thesis</a></p>"
+          },
+          "group": "row3"
+        },
+        {
+          "start_date": {"year":"2026","month":"1"},
+          "end_date": {"year":"2026","month":"3"},
+          "text": {
+            "headline": "Volsurface > PyPI",
+            "text": "<p>Open-source SVI/SSVI implied volatility surface calibration toolkit, published on PyPI. Starting as a calibration exercise it turned into a proper package. </p>"
+          },
+          "group": "row3"
+        },
+        {
+          "start_date": {"year":"2026","month":"1"},
+          "end_date": {"year":"2026","month":"7"},
+          "text": {
+            "headline": "Quantitative Research Analyst @ RockCreek — Sirius Innovation Lab",
+            "text": "<p>Brought back to help out with ML / Statistical Inference research. Working on some pretty cool unsupervised learning stuff (cluster analysis, latent topology, AHC) for grouping fund strategies by return-pattern similarity. Authoring a 'technical note' series providing rigorous documentation of proprietary quantitative measures.<br><a href='https://siriusinnovationlab.com/' target='_blank'>siriusinnovationlab.com</a><br><a href='https://therockcreekgroup.com' target='_blank'>therockcreekgroup.com</a></p>"
+          },
+          "group": "row3"
+        },
+        {
+          "start_date": {"year":"2026","month":"4"},
+          "end_date": {"year":"2026","month":"6"},
+          "text": {
+            "headline": "Solutions Engineering @ Ortec Finance",
+            "text": "<p>Scenario & Asset Valuation team in Rotterdam. Economic scenario modeling, asset valuation, global pension risk.<br><a href='https://www.ortecfinance.com/en' target='_blank'>ortecfinance.com</a></p>"
+          },
+          "group": "row2"
+        }
+      ]
+    };
+
+    new TL.Timeline('timeline-embed', timelineData, {
+      timenav_height: 230,
+      timenav_height_min: 200,
+      marker_height_min: 26,
+      marker_width_min: 80,
+      start_at_slide: 1,
+      default_bg_color: "#ffffff",
+      scale_factor: 1,
+      optimal_tick_width: 80
+    });
+  </script>
+</body>
+</html>
